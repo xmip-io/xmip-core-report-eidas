@@ -1,21 +1,25 @@
 [package]
-name = "xmip-template-rust"
+name = "xmip-core-report-eidas"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
-repository = "https://github.com/xmip-io/xmip-template-rust"
-description = "Starter template for a Rust Xmip module repository."
+repository = "https://github.com/xmip-io/xmip-core-report-eidas"
+description = "Regulation (EU) No 910/2014 on electronic identification and trust services, eIDAS, as amended by Regulation (EU) 2024/1183, as the Regulation Quest probes it, offered as eIDAS (ADR-0072, amendment 2026-12-09). A xmip-core-report technology."
 publish.workspace = true
 
 [lib]
 path = "src/lib.rs"
 
-# Another estate crate is taken from the root's [workspace.dependencies], by
-# path, under the key the root holds for it, with what is this crate's own
-# beside it (TEMPLATE_SETUP.md, *Depending on another Xmip module*):
-#
-#     xmip-context = { workspace = true }
 [dependencies]
+# A Technology depends on its parent Capability, never the reverse
+# (repository-model.md): the Regulation and Requirement seam, what a Quest
+# probes, and what every regulation module reads (ADR-0072).
+report = { workspace = true }
+# The safeguards more than one regulation asks, probed once
+# (`report_safeguard`), each cited here.
+report-safeguard = { workspace = true }
+# Which side of a Location a requirement reads (`xcore::settings::Applies`).
+xcore = { workspace = true }
 
 [lints]
 workspace = true

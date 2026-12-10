@@ -1,49 +1,31 @@
-# Xmip repository template — Rust
+# xmip-core-report-eidas
 
-This repository is the starter snapshot for a Rust Xmip module repository. It is
-not a Xmip runtime capability.
+eIDAS, as the Regulation Quest probes it (ADR-0072, amendment 2026-12-09).
+Regulation (EU) No 910/2014 on electronic identification and trust services,
+as amended by Regulation (EU) 2024/1183: the advanced seals on what a Send
+Location sends and their validation on receipt, and the qualified trust
+services, a qualified trust service provider's.
 
-For a .NET 11 surface — the PowerShell module, the desktop graphical user
-interface (GUI) in .NET Multi-platform App UI (MAUI) or the Blazor web GUI
-— use
-[xmip-template-dotnet](https://github.com/xmip-io/xmip-template-dotnet)
-instead. Architecture decision record ADR-0014: those surfaces are .NET 11
-over the C application binary interface (ABI); the command line is Rust, on
-the runtime's traits (amendments 2026-10-12 and 2026-11-17).
+| Item | What it is |
+| --- | --- |
+| `Eidas` | The `report::Regulation`, offered on every surface as `eIDAS`, its requirements in order |
+| `D` | e |
+| `W` | h |
+| `tests.rs` | Every state of every probe, and every word the regulation says held to ADR-0072 clause 8 (`report::fixture::held_to_its_words`) |
 
-A repository generated from this template has independent history. Later
-template changes do not rewrite generated repositories, but for one file:
-`.github/workflows/verify.yml`, which `Sync-XmipEstate -Workflow` writes from
-here into every module, and `test/Workflow.Test.ps1` in the estate holds the
-same.
+Each requirement, its citation and what its probe finds is tabled once, in
+ADR-0072's amendment of 2026-12-09; the text read, and when, is in
+`src/lib.rs`. A finding is evidence, a gap or not applicable, never a
+verdict: whether an installation meets the regulation is its owner's legal
+judgment.
 
-## Before implementation
+`xmip-core-operate` composes it among the regulations every surface offers,
+the Regulation Report's choices (`reports::regulations()`); nothing else
+names it.
 
-Follow [TEMPLATE_SETUP.md](TEMPLATE_SETUP.md), and item 3 first. The new
-repository must be classified and declared in the authoritative Xmip
-architecture manifest before its responsibility or dependencies are treated as
-accepted architecture.
-
-## Building
-
-A module builds only inside the Xmip estate. Mounted there, it is a member of
-the estate's one Cargo workspace and takes its version, edition, license,
-publish setting and lints from the estate's root `Cargo.toml`, and its
-toolchain from the root's `rust-toolchain.toml` (ADR-0016, amendment
-2026-11-27); it writes its own only where it differs.
-
-## Shared governance
-
-Repository-specific licensing remains explicit in [LICENSE](LICENSE).
-Contribution, security, support, issue and pull-request defaults are inherited
-from [xmip-io/.github](https://github.com/xmip-io/.github) when they are
-not overridden locally.
+`architecture.toml` carries the maturity.
 
 ## Verification
 
 The included workflow is manual-only and calls the versioned shared workflow at
-`xmip-io/.github@v1`. It does not run on pushes, pull requests or a
-schedule.
-
-The ordered stages are formatting, semantic analysis, linting, compilation and
-linking, and test execution. Packaging and publishing are not configured.
+`xmip-io/.github@v1`.
