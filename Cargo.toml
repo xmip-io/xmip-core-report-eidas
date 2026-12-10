@@ -21,5 +21,9 @@ report-safeguard = { workspace = true }
 # Which side of a Location a requirement reads (`xcore::settings::Applies`).
 xcore = { workspace = true }
 
+[dev-dependencies]
+# The installation every test composes (`report::fixture`).
+report = { workspace = true, features = ["test-support"] }
+
 [lints]
 workspace = true

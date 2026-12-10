@@ -11,7 +11,8 @@ fn it_names_each_requirement_once_cites_it_and_judges_nothing() {
 
 #[test]
 fn each_location_on_its_side_is_a_gap_until_a_seal_can_be_declared() {
-    let probed = Composed::of(LOCATIONS).probed_with(Box::new(Eidas));
+    let composed = Composed::of(LOCATIONS);
+    let probed = composed.probed_with(&Eidas);
     let sealed = &probed
         .requirement("Advanced seals on what is sent")
         .expect("asked")
@@ -30,7 +31,8 @@ fn each_location_on_its_side_is_a_gap_until_a_seal_can_be_declared() {
 
 #[test]
 fn a_node_without_locations_seals_and_validates_nothing() {
-    let probed = Composed::of("").probed_with(Box::new(Eidas));
+    let composed = Composed::of("");
+    let probed = composed.probed_with(&Eidas);
     assert_eq!(probed.tally().not_applicable, 2);
     let sealed = &probed
         .requirement("Advanced seals on what is sent")

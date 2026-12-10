@@ -28,6 +28,7 @@ use report_safeguard::Duty;
 use xcore::settings::Applies;
 
 /// `eIDAS`.
+#[derive(Clone, Copy, Debug)]
 pub struct Eidas;
 
 const REQUIREMENTS: &[&dyn Requirement] = &[
@@ -119,7 +120,7 @@ impl Requirement for Declared {
         self.citation
     }
 
-    fn probe(&self, installation: &dyn Installation) -> Finding {
+    fn probe<'a>(&'a self, installation: &'a dyn Installation) -> Finding<'a> {
         let behind = Behind::located(
             report::quest::locations(installation.configuration())
                 .into_iter()
