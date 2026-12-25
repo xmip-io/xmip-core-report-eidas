@@ -121,8 +121,12 @@ impl Requirement for Declared {
     }
 
     fn probe<'a>(&'a self, installation: &'a dyn Installation) -> Finding<'a> {
+        let bound = match report::quest::bound(installation.configuration()) {
+            Ok(bound) => bound,
+            Err(reason) => return Finding::unbound(reason),
+        };
         let behind = Behind::located(
-            report::quest::locations(installation.configuration())
+            report::quest::locations(installation.configuration(), &bound)
                 .into_iter()
                 .filter(|(side, _)| *side == self.side),
         );
